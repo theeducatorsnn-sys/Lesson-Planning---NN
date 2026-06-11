@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Attachment": {
+      "title": "Attachment",
+      "description": "Base64 encoded file worksheet attachment associated with a lesson plan",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "size": { "type": "number" },
+        "dataUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "type", "size", "dataUrl"]
+    },
+    "VerificationHistory": {
+      "title": "VerificationHistory",
+      "description": "Traceability log for principal reviews and workflow transitions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "action": { "type": "string", "enum": ["Created", "Edited", "Seen", "Verified", "Archived", "Restored", "Duplicated"] },
+        "userRole": { "type": "string", "enum": ["Principal", "Teacher"] },
+        "timestamp": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "action", "userRole", "timestamp"]
+    },
+    "LessonPlan": {
+      "title": "LessonPlan",
+      "description": "Full formal record of a curriculum lesson plan register blueprint",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "className": { "type": "string" },
+        "date": { "type": "string" },
+        "duration": { "type": "string" },
+        "objectives": { "type": "string" },
+        "contentDescription": { "type": "string" },
+        "assessment": { "type": "string" },
+        "resourcesNeeded": { "type": "string" },
+        "status": { "type": "string", "enum": ["Pending", "Seen", "Verified"] },
+        "seenAt": { "type": "string" },
+        "verifiedAt": { "type": "string" },
+        "notes": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "attachments": {
+          "type": "array",
+          "items": { "$ref": "#/entities/Attachment" }
+        },
+        "history": {
+          "type": "array",
+          "items": { "$ref": "#/entities/VerificationHistory" }
+        }
+      },
+      "required": [
+        "id",
+        "teacherName",
+        "teacherEmail",
+        "title",
+        "subject",
+        "className",
+        "date",
+        "duration",
+        "objectives",
+        "contentDescription",
+        "assessment",
+        "resourcesNeeded",
+        "status",
+        "archived",
+        "attachments",
+        "history"
+      ]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "A school classroom container registered in the app",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    },
+    "SubjectTopic": {
+      "title": "SubjectTopic",
+      "description": "A field academic subject registered in the app",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" }
+      },
+      "required": ["name"]
+    }
+  },
+  "firestore": {
+    "lesson_plans/{planId}": {
+      "schema": "LessonPlan",
+      "description": "Lesson plan documents submitted by teachers and evaluated by the principal"
+    },
+    "classes/{classId}": {
+      "schema": "ClassRoom",
+      "description": "Classrooms options configured dynamically in the register"
+    },
+    "subjects/{subjectId}": {
+      "schema": "SubjectTopic",
+      "description": "Academic subjects fields configured dynamically in the register"
+    }
+  }
+}

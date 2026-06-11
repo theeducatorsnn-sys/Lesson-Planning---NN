@@ -1,0 +1,6 @@
+{
+  "name": "Educators Lesson Plan Register",
+  "description": "An offline-first, mobile-friendly utility for teachers to manage lesson plans and for principals to quickly verify them.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
